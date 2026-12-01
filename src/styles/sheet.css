@@ -261,6 +261,13 @@
   white-space: nowrap;
 }
 
+/* What belongs to the other side of a moment the page counts to is not there
+   at all: the sentence here, and the words on the band. */
+.drop__part[hidden],
+.band__half > [hidden] {
+  display: none;
+}
+
 /* The theme's name, struck out with the heaviest line the text can carry. */
 .redacted {
   display: inline-block;

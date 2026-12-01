@@ -84,8 +84,31 @@
   }
 }
 
+/* When a moment the page counts to comes while somebody is looking, what
+   now applies opens where the old stood: outward from its own middle, as
+   everything did when the page arrived. It has to outweigh the entrance,
+   which would otherwise play, late, on what has only just appeared; so the
+   mark is never taken off again. */
+:root .sheet .turned {
+  animation: reopen 620ms var(--ease-out) both;
+}
+
+@keyframes reopen {
+  from {
+    clip-path: inset(0 50%);
+  }
+
+  to {
+    clip-path: inset(0 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .intro :is(.band, .band__half > *, .plate, .countdown, .byline) {
+    animation: none;
+  }
+
+  :root .sheet .turned {
     animation: none;
   }
 }

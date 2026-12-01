@@ -2,12 +2,12 @@
 
 The teaser site for TartanHacks 2027: February 5–6 at Carnegie Mellon University, Pittsburgh, hosted by [ScottyLabs](https://scottylabs.org).
 
-It does four jobs until registration opens on December 1, with the theme announced after that:
+It does four jobs, and turns over at midnight Eastern on December 1, 2026, when registration opens. The theme is announced after that.
 
-- says when and where,
-- counts down to registration opening,
-- sends students to the pre-registration form and judges to the judge interest form,
-- names the sponsors, below the first screen.
+- It says when and where.
+- It counts down to registration opening, and from then on to the event itself.
+- It sends students to the pre-registration form until registration opens and to the sign-up page from then on, and judges to the judge interest form.
+- It names the sponsors, below the first screen.
 
 Bark, the ScottyLabs dog, lives on it too: he walks along the top of the sign-up band after your pointer, and jumps when you press him.
 
@@ -38,8 +38,10 @@ Everything a visitor reads is in `index.html`.
 | To change | Edit |
 |---|---|
 | Dates, place, copy | `index.html` |
-| Form links | the two `<a class="band__half">` links in `index.html` |
-| When registration opens | the `datetime` on `<time id="drop-time">` in `index.html` (midnight Eastern, December 1, 2026) |
+| Form links | the two `<a class="band__half">` links in `index.html`. The students' one has two addresses: `href` is the sign-up page, and `data-before-href` the interest form it goes to until registration opens |
+| When registration opens | the `datetime` on `<time data-moment="registration">` in `index.html` (midnight Eastern, December 1, 2026) |
+| When the event begins | the `datetime` on `<time data-moment="event">` in `index.html` (midnight Eastern, February 5, 2027, until the hour is known) |
+| What changes when registration opens | in `index.html`, whatever is marked `data-until="registration"` shows before it and whatever is marked `data-from="registration"` from it on |
 | The site's public address | `VITE_SITE_URL` in `.env`, used for the share image |
 | Sponsors | the `<section class="sponsors">` in `index.html`; see [Sponsors](#sponsors) |
 | Share image | `public/og.png` (1200 × 630) |
@@ -52,8 +54,8 @@ Plain TypeScript and CSS, bundled by Vite. No framework and no runtime dependenc
 ```
 index.html              content and structure
 public/                 files served as they are (boot script, favicon, share image)
-src/main.ts             starts the countdown and the field
-src/countdown.ts        countdown maths and rendering
+src/main.ts             starts the countdown and the field, and turns the page over when registration opens
+src/countdown.ts        countdown maths and rendering, to one moment after another
 src/opens.ts            opens what is below the first screen as it is scrolled to
 src/assets/sponsors/    the sponsors' logos, one SVG each, in one colour
 src/bark/               Bark, the ScottyLabs dog
@@ -122,7 +124,7 @@ The page works at every level of support:
 |---|---|
 | Reduced motion requested | The finished sheet, drawn once, with no entrance. Bark stands still. |
 | No WebGL 2 | A solid wordmark on white, CSS rules below the band. The countdown still runs. |
-| No JavaScript | A solid wordmark on white, CSS rules below the band, and the registration date in text. |
+| No JavaScript | A solid wordmark on white, CSS rules below the band, and the page as it stands once registration is open: the sign-up link, and the event's date in text. |
 
 ## Deploy
 

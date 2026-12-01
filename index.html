@@ -138,14 +138,21 @@
         </header>
 
         <nav class="band" id="band" data-snap aria-label="Sign up">
+          <!-- Written as it stands once registration is open. Until then the
+               script points it at the interest form and shows the words
+               marked `data-until`. -->
           <a
             class="band__half band__half--left"
-            href="https://docs.google.com/forms/d/e/1FAIpQLSfBY9a612kkEpzbnvUoKEGYQus52WEq7Vu0w2vQMMxWooygIA/viewform"
+            href="https://terrier.scottylabs.org/hackathons/th27/apply/"
+            data-before="registration"
+            data-before-href="https://docs.google.com/forms/d/e/1FAIpQLSfBY9a612kkEpzbnvUoKEGYQus52WEq7Vu0w2vQMMxWooygIA/viewform"
             target="_blank"
             rel="noopener"
           >
-            <span class="band__label">Pre-register to hack</span>
-            <span class="band__note">Interest form for students</span>
+            <span class="band__label" data-from="registration">Sign up to hack</span>
+            <span class="band__note" data-from="registration">Registration is open</span>
+            <span class="band__label" data-until="registration" hidden>Pre-register to hack</span>
+            <span class="band__note" data-until="registration" hidden>Interest form for students</span>
             <span class="visually-hidden">(opens in a new tab)</span>
           </a>
           <a
@@ -164,9 +171,27 @@
           <section class="drop" aria-labelledby="drop-lead">
             <p class="drop__lead" id="drop-lead">
               <span class="plate plate--lead" data-snap>
-                <span class="drop__part"
+                <!-- The moments the countdown counts to, in the order they come.
+                     Each sentence shows on its own side of registration opening. -->
+                <span class="drop__part" data-until="registration" hidden
                   >Registration drops
-                  <time id="drop-time" datetime="2026-12-01T00:00:00-05:00">December 1</time>.</span
+                  <time
+                    data-moment="registration"
+                    data-awaits="registration opens"
+                    data-arrived="Registration is open."
+                    datetime="2026-12-01T00:00:00-05:00"
+                    >December 1</time
+                  >.</span
+                >
+                <span class="drop__part" data-from="registration"
+                  >Hacking begins
+                  <time
+                    data-moment="event"
+                    data-awaits="TartanHacks begins"
+                    data-arrived="TartanHacks has begun."
+                    datetime="2027-02-05T00:00:00-05:00"
+                    >February 5</time
+                  >.</span
                 >
                 <span class="drop__part"
                   >Theme <span class="redacted" aria-hidden="true"></span> to follow.</span
